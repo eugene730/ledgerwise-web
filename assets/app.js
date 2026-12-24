@@ -1,4 +1,4 @@
-/* Ledgerwise — scroll reveal. No external requests. Respects reduced motion. */
+/* Ledgerwise - scroll reveal. No external requests. Respects reduced motion. */
 (function () {
   try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -9,7 +9,7 @@
     var toReveal = [];
     els.forEach(function (el) {
       var r = el.getBoundingClientRect();
-      // Only pre-hide elements that are clearly below the fold — avoids any flash for visible content.
+      // Only pre-hide elements that are clearly below the fold - avoids any flash for visible content.
       if (r.top > vh * 0.88) { el.classList.add('pre'); toReveal.push(el); }
     });
     if (!toReveal.length) return;
