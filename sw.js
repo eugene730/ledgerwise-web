@@ -1,5 +1,6 @@
-/* Ledgerwise service worker — offline support. Network-first for pages, cache-first for assets. */
-const CACHE = 'ledgerwise-v1';
+/* Ledgerwise service worker. Network-first & always-revalidate so updates show
+   immediately when online; cached copies are used only as an offline fallback. */
+const CACHE = 'ledgerwise-v2';
 const ASSETS = [
   './','index.html','recovery-facts.html','scams.html','scam-checker.html',
   'what-to-do.html','report.html','faq.html','contact.html','about.html',
@@ -11,25 +12,26 @@ const ASSETS = [
   'assets/img/banner-steps.jpg','assets/img/banner-faq.jpg','assets/img/banner-contact.jpg'
 ];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
-  if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
-        .catch(() => caches.match(e.request).then(m => m || caches.match('404.html') || caches.match('index.html')))
-    );
-    return;
-  }
+  if (new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(e.request).then(c => c || fetch(e.request).then(r => {
-      const cc = r.clone(); caches.open(CACHE).then(x => x.put(e.request, cc)); return r;
-    }))
+    fetch(e.request, { cache: 'no-cache' })
+      .then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
+      .catch(() => caches.match(e.request).then(m => m || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
 });
