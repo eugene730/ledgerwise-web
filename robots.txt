@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://eugene730.github.io/ledgerwise-web/sitemap.xml

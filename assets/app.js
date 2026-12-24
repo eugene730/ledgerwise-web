@@ -50,3 +50,10 @@
   addEventListener('resize', upd);
   upd();
 })();
+
+/* Register service worker for offline (no-op off https/localhost). */
+if ('serviceWorker' in navigator) {
+  addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}

@@ -323,3 +323,10 @@ footer .meta{font-size:.82rem;color:var(--muted);margin-top:.6rem}
   html.anim body.menu-open .snav a{animation:none !important;opacity:1 !important}
   .scrollbar span{transition:none}
 }
+
+/* ---------- scam-checker form ---------- */
+#checker fieldset{border:0;padding:0;margin:0 0 8px}
+.chk{display:flex;gap:11px;align-items:flex-start;margin:11px 0;font-size:.98rem;cursor:pointer;color:var(--body)}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none}
+.row.gap{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#checkResult{scroll-margin-top:72px}
