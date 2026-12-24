@@ -54,9 +54,11 @@ header.hero h1{color:#fff;font-size:2.25rem}
 header.hero p.lede{color:#c5d4e6;font-size:1.15rem;margin-top:.6rem}
 .kicker{display:inline-block;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:#8fb0d6;font-weight:700;margin-bottom:.9rem}
 
-/* page head (interior pages) */
-.pagehead{padding:36px 0 6px}
-.pagehead .crumb{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:.5rem}
+/* page head (interior pages) — navy photo banner */
+.pagehead{position:relative;overflow:hidden;background:var(--navy);color:#eaf0f7;padding:52px 0 46px}
+.pagehead .crumb{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:#8fb0d6;font-weight:700;margin-bottom:.5rem}
+.pagehead h1{color:#fff;margin:0}
+.pagehead .lead{color:#c5d4e6;font-size:1.08rem;margin:.6rem 0 0;max-width:34em}
 main{padding:14px 0 40px}
 
 .callout{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:1.3rem 0;background:var(--bg-soft)}
@@ -117,8 +119,9 @@ footer .fnav a{color:var(--navy-2);text-decoration:none;margin-right:16px;font-w
 /* hero layout with illustration */
 .hero-grid{display:flex;align-items:center;gap:44px}
 .hero-copy{flex:1 1 auto;min-width:0}
-.hero-art{flex:0 0 290px;display:flex;justify-content:center;color:#9db9d9}
+.hero-art{flex:0 0 300px;display:flex;justify-content:center;color:#9db9d9}
 .hero-art svg{width:290px;height:auto;max-width:100%}
+.hero-photo{width:300px;max-width:100%;aspect-ratio:7/5;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 44px rgba(0,0,0,.4)}
 @media (max-width:820px){
   .hero-grid{flex-direction:column-reverse;align-items:flex-start;gap:26px}
   .hero-art{flex:0 0 auto;align-self:center}
@@ -129,12 +132,14 @@ footer .fnav a{color:var(--navy-2);text-decoration:none;margin-right:16px;font-w
 .card .ico{display:block;margin-bottom:12px;color:var(--navy)}
 .card .ico svg{width:30px;height:30px;stroke:currentColor;fill:none}
 
-/* interior page-head illustration */
-.pagehead .wrap{display:flex;align-items:center;gap:30px}
-.pagehead .ph-copy{flex:1 1 auto;min-width:0}
-.pagehead .ph-art{flex:0 0 108px;color:var(--navy-2)}
-.pagehead .ph-art svg{width:108px;height:108px;stroke:currentColor;fill:none}
-@media (max-width:640px){.pagehead .ph-art{display:none}}
+/* interior page-head photo banner */
+.pagehead .ph-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0}
+.pagehead::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(90deg,rgba(13,33,58,.94) 0%,rgba(13,33,58,.82) 45%,rgba(13,33,58,.55) 100%)}
+.pagehead .wrap{position:relative;z-index:2}
+@media (max-width:640px){
+  .pagehead::before{background:linear-gradient(90deg,rgba(13,33,58,.92),rgba(13,33,58,.74))}
+}
 
 /* hero intro animation (pure CSS, gated on html.anim) */
 @keyframes lw-fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -146,6 +151,15 @@ html.anim .hero-copy>h1{animation-delay:.14s}
 html.anim .hero-copy>p{animation-delay:.26s}
 html.anim .hero-art{opacity:0;animation:lw-fadein 1s ease .3s forwards}
 html.anim .hero-art svg{animation:lw-floaty 6.5s ease-in-out .3s infinite}
+html.anim .hero-photo{animation:lw-floaty 7s ease-in-out .3s infinite}
+
+/* banner slow zoom (Ken Burns) + text rise */
+@keyframes lw-zoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.pagehead .ph-bg{transform:scale(1.12)}
+html.anim .pagehead .ph-bg{animation:lw-zoom 16s ease-out forwards}
+html.anim .pagehead .crumb{opacity:0;animation:lw-fadeup .6s ease .1s forwards}
+html.anim .pagehead h1{opacity:0;animation:lw-fadeup .6s ease .2s forwards}
+html.anim .pagehead .lead{opacity:0;animation:lw-fadeup .6s ease .32s forwards}
 
 /* scroll reveal (class added by app.js only when motion is allowed) */
 .pre{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -156,6 +170,7 @@ html.anim .hero-art svg{animation:lw-floaty 6.5s ease-in-out .3s infinite}
 html.anim .hero-art .lw-check{stroke-dasharray:40;stroke-dashoffset:40;animation:lw-draw .8s ease 1s forwards}
 
 @media (prefers-reduced-motion: reduce){
-  .hero-art svg{animation:none !important}
+  .hero-art svg,.hero-photo{animation:none !important}
+  .pagehead .ph-bg{transform:none !important;animation:none !important}
   .pre{opacity:1 !important;transform:none !important;transition:none}
 }
