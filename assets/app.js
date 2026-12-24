@@ -21,3 +21,17 @@
     toReveal.forEach(function (el) { io.observe(el); });
   } catch (err) { /* fail open: content stays visible */ }
 })();
+
+/* Sidebar menu toggle (mobile hamburger). No deps. */
+(function () {
+  var body = document.body;
+  var btn = document.getElementById('menuBtn');
+  var scrim = document.getElementById('scrim');
+  function close() { body.classList.remove('menu-open'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+  if (btn) btn.addEventListener('click', function () {
+    var open = body.classList.toggle('menu-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  if (scrim) scrim.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
