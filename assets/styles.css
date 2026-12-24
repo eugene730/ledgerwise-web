@@ -247,3 +247,46 @@ html.anim .fab a{opacity:0;animation:lw-pop .5s ease forwards}
 html.anim .fab a:nth-child(1){animation-delay:.5s}
 html.anim .fab a:nth-child(2){animation-delay:.62s}
 @media (prefers-reduced-motion: reduce){.fab a{animation:none !important;opacity:1 !important}}
+
+/* ---------- extra micro-animations (motion only, reduced-motion safe) ---------- */
+/* sidebar entrance: brand + nav items stagger in from the left */
+@keyframes lw-slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+html.anim .side .brand{opacity:0;animation:lw-slidein .5s ease .05s forwards}
+html.anim .snav a{opacity:0;animation:lw-slidein .5s ease forwards}
+html.anim .snav a:nth-child(1){animation-delay:.12s}
+html.anim .snav a:nth-child(2){animation-delay:.18s}
+html.anim .snav a:nth-child(3){animation-delay:.24s}
+html.anim .snav a:nth-child(4){animation-delay:.30s}
+html.anim .snav a:nth-child(5){animation-delay:.36s}
+html.anim .snav a:nth-child(6){animation-delay:.42s}
+html.anim .side-foot{opacity:0;animation:lw-fadein .6s ease .55s forwards}
+
+/* nav icon nudges on hover */
+.snav a svg{transition:transform .14s ease}
+.snav a:hover svg{transform:translateX(2px)}
+
+/* card hover lift + icon/arrow motion */
+.card{transition:border-color .14s,box-shadow .14s,transform .14s}
+.card:hover{transform:translateY(-3px)}
+.card .ico svg{transition:transform .18s ease}
+.card:hover .ico svg{transform:scale(1.08)}
+.card .go{transition:transform .14s ease}
+.card:hover .go{transform:translateX(3px)}
+
+/* numbered steps: the number pops when it scrolls into view */
+html.anim .steps>li.pre::before{transform:scale(.4);opacity:0}
+html.anim .steps>li.pre.in::before{transform:none;opacity:1;
+  transition:transform .4s cubic-bezier(.2,.8,.3,1.4) .1s,opacity .3s ease}
+
+/* sidebar brand shield check draws itself in */
+html.anim .side .brand .mark path:last-child{stroke-dasharray:22;stroke-dashoffset:22;animation:lw-draw .7s ease .5s forwards}
+
+/* tactile button press */
+.btn:active{transform:translateY(1px)}
+
+@media (prefers-reduced-motion: reduce){
+  html.anim .side .brand,html.anim .snav a,html.anim .side-foot{animation:none !important;opacity:1 !important;transform:none !important}
+  .card:hover{transform:none}
+  .snav a:hover svg,.card:hover .ico svg,.card:hover .go{transform:none}
+  html.anim .side .brand .mark path:last-child{animation:none !important;stroke-dashoffset:0 !important}
+}
