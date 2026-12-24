@@ -35,3 +35,18 @@
   if (scrim) scrim.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
+
+/* Scroll progress bar. */
+(function () {
+  var fill = document.getElementById('scrollbarFill');
+  if (!fill) return;
+  var h = document.documentElement;
+  function upd() {
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(100, (h.scrollTop || document.body.scrollTop) / max * 100) : 0;
+    fill.style.width = p.toFixed(1) + '%';
+  }
+  addEventListener('scroll', upd, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+})();

@@ -290,3 +290,36 @@ html.anim .side .brand .mark path:last-child{stroke-dasharray:22;stroke-dashoffs
   .snav a:hover svg,.card:hover .ico svg,.card:hover .go{transform:none}
   html.anim .side .brand .mark path:last-child{animation:none !important;stroke-dashoffset:0 !important}
 }
+
+/* ---------- professional polish + more-visible motion ---------- */
+/* skip link (accessibility) */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:#fff;color:var(--blue);padding:10px 16px;border-radius:0 0 8px 0;font-weight:600}
+.skip:focus{left:0}
+
+/* scroll progress bar (visible on scroll, desktop + mobile) */
+.scrollbar{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:60;pointer-events:none}
+.scrollbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5aa0e6);transition:width .08s linear}
+
+/* mobile: stagger the nav items each time the menu opens (so the motion is actually seen) */
+@media (max-width:900px){
+  html.anim .snav a{animation:none;opacity:0}
+  html.anim body.menu-open .snav a{animation:lw-slidein .4s ease forwards}
+  html.anim .side .brand{animation:none;opacity:1}
+}
+
+/* gentle attention pulse on the WhatsApp button */
+@keyframes lw-pulse{
+  0%{box-shadow:0 6px 18px rgba(19,49,92,.28),0 0 0 0 rgba(37,211,102,.5)}
+  70%{box-shadow:0 6px 18px rgba(19,49,92,.28),0 0 0 14px rgba(37,211,102,0)}
+  100%{box-shadow:0 6px 18px rgba(19,49,92,.28),0 0 0 0 rgba(37,211,102,0)}
+}
+html.anim .fab .wa{animation:lw-pop .5s ease .5s both, lw-pulse 2.8s ease-out 1.8s infinite}
+
+/* footer meta line */
+footer .meta{font-size:.82rem;color:var(--muted);margin-top:.6rem}
+
+@media (prefers-reduced-motion: reduce){
+  html.anim .fab .wa{animation:none !important;opacity:1 !important}
+  html.anim body.menu-open .snav a{animation:none !important;opacity:1 !important}
+  .scrollbar span{transition:none}
+}
