@@ -12,6 +12,9 @@ Source photo IDs (Unsplash):
   banner-steps.jpg    photo-1454165804606-c3d57bc86b40
   banner-faq.jpg      photo-1486312338219-ce68d2c6f44d
   banner-contact.jpg  photo-1454165804606-c3d57bc86b40
+  people-working.jpg  photo-1521737604893-d14cc237f11d
+
+These are real photographs (stock), not AI-generated images.
 
 Images are self-hosted in this repository (no third-party hotlinking or
 tracking). They are decorative only; no text content depends on them.

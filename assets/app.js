@@ -3,7 +3,7 @@
   try {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
-    var sel = 'main .callout, main .card, main .steps > li, main > .wrap > h2, main details, main .nextrow a, main .cards';
+    var sel = 'main .callout, main .card, main .steps > li, main > .wrap > h2, main details, main .nextrow a, main .cards, main .band';
     var els = [].slice.call(document.querySelectorAll(sel));
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var toReveal = [];
