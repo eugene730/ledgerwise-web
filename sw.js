@@ -1,9 +1,9 @@
 /* Ledgerwise service worker. Network-first & always-revalidate so updates show
    immediately when online; cached copies are used only as an offline fallback. */
-const CACHE = 'ledgerwise-v2';
+const CACHE = 'ledgerwise-v3';
 const ASSETS = [
   './','index.html','recovery-facts.html','scams.html','scam-checker.html',
-  'what-to-do.html','report.html','faq.html','contact.html','about.html',
+  'what-to-do.html','report.html','faq.html','glossary.html','contact.html','about.html',
   'privacy.html','terms.html','404.html',
   'assets/styles.css','assets/app.js','assets/favicon.svg',
   'assets/inter-latin.woff2','assets/inter-latin-ext.woff2',
