@@ -6,15 +6,15 @@ Unsplash License (https://unsplash.com/license), which permits free commercial
 and non-commercial use without attribution. Credit is given here voluntarily.
 
 Source photo IDs (Unsplash):
-  hero.jpg            photo-1531297484001-80022131f5a1
-  banner-facts.jpg    photo-1498050108023-c5249f4df085
-  banner-scams.jpg    photo-1484417894907-623942c8ee29
-  banner-steps.jpg    photo-1454165804606-c3d57bc86b40
-  banner-faq.jpg      photo-1486312338219-ce68d2c6f44d
-  banner-contact.jpg  photo-1454165804606-c3d57bc86b40
-  people-working.jpg  photo-1521737604893-d14cc237f11d
+  hero.jpg            photo-1518546305927-5a555bb7020d
+  banner-facts.jpg    photo-1640340434855-6084b1f4901c
+  banner-scams.jpg    photo-1605792657660-596af9009e82
+  banner-steps.jpg    photo-1622630998477-20aa696ecb05
+  banner-faq.jpg      photo-1621761191319-c6fb62004040
+  banner-contact.jpg  photo-1639762681485-074b7f938ba0
+  people-working.jpg  photo-1634704784915-aacf363b021f
 
-These are real photographs (stock), not AI-generated images.
+These are stock photographs and one stock 3D render (banner-contact.jpg), all from Unsplash.
 
 Images are self-hosted in this repository (no third-party hotlinking or
 tracking). They are decorative only; no text content depends on them.
